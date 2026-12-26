@@ -17,70 +17,80 @@
             <a class="navbar-brand px-2 " href="index.html">
                 <img src="images/logo.png" alt="Logo" class=" object-fit-contain" style="width: 80px; height: 60px;">
             </a>
-            <span class="navbar-text text-nowrap fs-2 fw-bolder"> Grill BBQ Restaurant </span>
+            <span class="navbar-text text-nowrap fs-2 fw-bolder" data-i18n="brand">Grill BBQ Restaurant</span>
             <ul class="navbar-nav flex-row">
                 <li class="nav-item mx-2 ">
-                    <button class="lang-btn text-center"> ع </button>
+                    <button class="lang-btn text-center" aria-label="Change language">ع</button>
                 </li>
                 <li class="nav-item mx-2 login-btn">
                     <a class="nav-link text-center d-flex align-items-center justify-content-center"
-                        href="contact.html"> LogIn </a>
+                        href="contact.html" data-i18n="login">LogIn</a>
                 </li>
             </ul>
         </nav>
 
         <main>
             <div class="hero">
-                <img src="images/bghero.jpg" class="object-fit-cover w-100" style="height: 350px;" alt="">
+                <img src="images/hero.jpg" class="object-fit-cover w-100" style="height: 350px;" alt="Meat and vegetable skewers on a charcoal grill">
             </div>
             <div class="bg-white overflow-hidden p-5 pb-3 my-4 contact-form d-flex justify-content-center align-items-center mx-auto">
-                <form action="">
+                <form action="" novalidate class="w-100">
                     <div class="row signup-form d-none" id="signUp">
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="name">Name</label>
-                            <input required class="form-control" type="text" id="name" placeholder="Your Name">
+                                for="name" data-i18n="name">Name</label>
+                            <input required class="form-control" type="text" id="name" autocomplete="name"
+                                aria-describedby="name-error" data-i18n-ph="namePh" placeholder="Your name">
+                            <small id="name-error" class="field-error" aria-live="polite"></small>
                         </div>
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="phone">Phone</label>
-                            <input required class="form-control" type="tel" id="phone" placeholder="Your Phone Number">
+                                for="phone" data-i18n="phone">Phone</label>
+                            <input required class="form-control" type="tel" id="phone" autocomplete="tel"
+                                aria-describedby="phone-error" data-i18n-ph="phonePh" placeholder="Your phone number">
+                            <small id="phone-error" class="field-error" aria-live="polite"></small>
                         </div>
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="password">Password</label>
-                            <input required class="form-control" type="password" id="password"
-                                placeholder="Enter your Password">
+                                for="password" data-i18n="password">Password</label>
+                            <input required class="form-control" type="password" id="password" autocomplete="new-password"
+                                aria-describedby="password-error" data-i18n-ph="passwordPh" placeholder="Enter your password">
+                            <small id="password-error" class="field-error" aria-live="polite"></small>
                         </div>
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="confirm_password">Confirm Password</label>
-                            <input required class="form-control" type="password" id="confirm_password"
-                                placeholder="Confirm Password">
+                                for="confirm_password" data-i18n="confirmPassword">Confirm password</label>
+                            <input required class="form-control" type="password" id="confirm_password" autocomplete="new-password"
+                                aria-describedby="confirm_password-error" data-i18n-ph="confirmPassword" placeholder="Confirm password">
+                            <small id="confirm_password-error" class="field-error" aria-live="polite"></small>
                         </div>
-                        <button type="submit"
-                            class="btn register-btn text-end text-uppercase w-auto ms-3 px-3 fw-light mt-1">Register</button>
+                        <div class="d-flex flex-wrap justify-content-end align-items-center mb-2 gap-3">
+                            <button type="button" class="toLogin link-btn fw-light text-decoration-underline" data-i18n="haveAccount">Already have an account?</button>
+                            <button type="submit" class="btn register-btn text-uppercase px-3 fw-light" data-i18n="register">Register</button>
+                        </div>
                     </div>
 
                     <div class="row login-form">
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="login-phone">Phone</label>
-                            <input required class="form-control" type="tel" id="login-phone" placeholder="Your Phone Number">
+                                for="login-phone" data-i18n="phone">Phone</label>
+                            <input required class="form-control" type="tel" id="login-phone" autocomplete="tel"
+                                aria-describedby="login-phone-error" data-i18n-ph="phonePh" placeholder="Your phone number">
+                            <small id="login-phone-error" class="field-error" aria-live="polite"></small>
                         </div>
                         <div class="col-12 mb-3">
                             <label class="form-label fw-lighter w-100 ms-1 mb-1 text-start text-capitalize"
-                                for="login-password">Password</label>
-                            <input required class="form-control" type="password" id="login-password"
-                                placeholder="Enter your Password">
+                                for="login-password" data-i18n="password">Password</label>
+                            <input required class="form-control" type="password" id="login-password" autocomplete="current-password"
+                                aria-describedby="login-password-error" data-i18n-ph="passwordPh" placeholder="Enter your password">
+                            <small id="login-password-error" class="field-error" aria-live="polite"></small>
                         </div>
-                        <div class="d-flex justify-content-end align-items-center mb-2 gap-3">
-                            <a href="" class="toSignUp fw-light pt-2 text-decoration-underline">Don't have an
-                                account?</a>
-                            <button type="submit"
-                                class="btn loginBtn d-inline-flex text-uppercase px-3 fw-light mt-1">LogIn</button>
+                        <div class="d-flex flex-wrap justify-content-end align-items-center mb-2 gap-3">
+                            <button type="button" class="toSignUp link-btn fw-light text-decoration-underline" data-i18n="noAccount">Don't have an account?</button>
+                            <button type="submit" class="btn loginBtn text-uppercase px-3 fw-light" data-i18n="login">LogIn</button>
                         </div>
                     </div>
+                    <p class="demo-note text-center mt-2 mb-0" data-i18n="demoNote">This is a demo: no account is created and nothing is sent or saved.</p>
                 </form>
            </div>
         </main>

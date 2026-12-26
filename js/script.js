@@ -95,6 +95,23 @@ const TEXT = {
     added: "Item added successfully",
     orderDone: "Order placed successfully",
     remove: "Remove",
+    name: "Name",
+    namePh: "Your name",
+    phone: "Phone",
+    phonePh: "Your phone number",
+    password: "Password",
+    passwordPh: "Enter your password",
+    confirmPassword: "Confirm password",
+    register: "Register",
+    noAccount: "Don't have an account?",
+    haveAccount: "Already have an account?",
+    errRequired: "This field is required",
+    errPhone: "Enter a valid phone number (9 to 15 digits)",
+    errPassword: "Use at least 8 characters",
+    errMatch: "Passwords don't match",
+    registerDone: "Registration completed (demo)",
+    loginDone: "Welcome back! (demo)",
+    demoNote: "This is a demo: no account is created and nothing is sent or saved.",
   },
   ar: {
     brand: "مطعم جريل للمشاوي",
@@ -138,6 +155,23 @@ const TEXT = {
     added: "تمت إضافة الصنف",
     orderDone: "تم إرسال الطلب بنجاح",
     remove: "حذف",
+    name: "الاسم",
+    namePh: "اسمك",
+    phone: "رقم الهاتف",
+    phonePh: "رقم هاتفك",
+    password: "كلمة المرور",
+    passwordPh: "أدخل كلمة المرور",
+    confirmPassword: "تأكيد كلمة المرور",
+    register: "إنشاء حساب",
+    noAccount: "ما عندك حساب؟",
+    haveAccount: "عندك حساب؟",
+    errRequired: "هذا الحقل مطلوب",
+    errPhone: "أدخل رقم هاتف صحيح (من 9 إلى 15 رقم)",
+    errPassword: "استخدم 8 أحرف على الأقل",
+    errMatch: "كلمتا المرور غير متطابقتين",
+    registerDone: "تم التسجيل (نسخة تجريبية)",
+    loginDone: "أهلاً بعودتك! (نسخة تجريبية)",
+    demoNote: "نسخة تجريبية: ما بينعمل حساب، وما بينحفظ ولا بينرسل أي شي.",
   },
 };
 let lang = getData("grill_lang", "en");
@@ -971,33 +1005,69 @@ if (workingTime && workingModal) {
 
 // ---------- login & signUp (contact.html) ----------
 if (registeringBox) {
-  const btnSignUp = document.querySelector(
-    ".contact-form form .signup-form .register-btn",
-  );
-  const toSignUp = document.querySelector(
-    ".contact-form form .login-form .toSignUp",
-  );
+  const form = registeringBox.closest("form");
+  const isSignUp = () => !registeringBox.classList.contains("d-none");
 
-  // toggle to signUp
-  toSignUp.onclick = (e) => {
-    e.preventDefault();
-    loginBox.classList.add("d-none");
-    registeringBox.classList.remove("d-none");
+  const showError = (input, key) => {
+    const error = document.querySelector(`#${input.id}-error`);
+    input.classList.toggle("is-invalid", !!key);
+    input.setAttribute("aria-invalid", !!key);
+    // data-i18n keeps the message translated when the language changes
+    if (key) error.dataset.i18n = key;
+    else delete error.dataset.i18n;
+    error.textContent = key ? t(key) : "";
   };
 
-  btnSignUp.onclick = (e) => {
+  // returns the text key of the error, or "" when the field is fine
+  const checkField = (input) => {
+    const value = input.value.trim();
+    if (!value) return "errRequired";
+    if (input.type === "tel") {
+      const digits = value.replace(/[\s()-]/g, "");
+      return /^\+?\d{9,15}$/.test(digits) ? "" : "errPhone";
+    }
+    if (input.id === "password" && input.value.length < 8) return "errPassword";
+    if (
+      input.id === "confirm_password" &&
+      input.value !== document.querySelector("#password").value
+    )
+      return "errMatch";
+    return "";
+  };
+
+  const showBox = (signUp) => {
+    form.reset();
+    form.querySelectorAll("input").forEach((input) => showError(input, ""));
+    registeringBox.classList.toggle("d-none", !signUp);
+    loginBox.classList.toggle("d-none", signUp);
+  };
+
+  document.querySelector(".toSignUp").onclick = () => showBox(true);
+  document.querySelector(".toLogin").onclick = () => showBox(false);
+
+  // clear the error while the user is fixing the field
+  form.oninput = (e) => showError(e.target, "");
+
+  // no server here: we only validate and show a message
+  form.onsubmit = (e) => {
     e.preventDefault();
-    Swal.fire({
-      position: "center",
-      toast: false,
-      icon: "success",
-      title: "Registration completed successfully",
-      showConfirmButton: false,
-      timerProgressBar: true,
-      timer: 1300,
-    });
-    registeringBox.classList.add("d-none");
-    loginBox.classList.remove("d-none");
+    const signUp = isSignUp();
+    const inputs = [
+      ...(signUp ? registeringBox : loginBox).querySelectorAll("input"),
+    ];
+    inputs.forEach((input) => showError(input, checkField(input)));
+    const firstBad = inputs.find((input) => checkField(input));
+    if (firstBad) return firstBad.focus();
+
+    showBox(false);
+    if (window.Swal)
+      Swal.fire({
+        icon: "success",
+        title: t(signUp ? "registerDone" : "loginDone"),
+        showConfirmButton: false,
+        timerProgressBar: true,
+        timer: 1800,
+      });
   };
 }
 
@@ -1008,6 +1078,6 @@ const start = async () => {
     cart = cart.filter((line) => getItem(line.id)); // drop items that are no longer in the menu
   }
   applyLang();
-  updateBar();
+  if (menuGrid) updateBar(); // the total bar is only on the menu page
 };
 start();

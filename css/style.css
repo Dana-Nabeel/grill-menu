@@ -335,6 +335,7 @@ main .social .icons svg:hover {
 .total {
   background-color: var(--brown-dark);
   width: 40%;
+  right: auto !important; /* keeps the bar centered in Arabic too */
   border: none;
   cursor: pointer;
 }
@@ -645,6 +646,7 @@ main .social .icons svg:hover {
 /* ---------- contact form ---------- */
 .contact-form {
   width: 30rem;
+  max-width: 92%;
   border-radius: 0.5rem;
   box-shadow:
     0 10px 15px -3px rgba(0, 0, 0, 0.1),
@@ -676,13 +678,23 @@ main .social .icons svg:hover {
   background-color: var(--brown);
 }
 
-.contact-form a {
+.contact-form .link-btn,
+.contact-form .link-btn:hover {
+  background: none;
   color: var(--brown-dark);
-  font-size: 13px;
+  padding: 0;
 }
 
-.contact-form a:hover {
-  color: var(--brown);
+.contact-form .field-error {
+  display: block;
+  color: var(--burgundy);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.contact-form .demo-note {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 /* RTL fixes (Bootstrap build is LTR-only) */
@@ -692,4 +704,70 @@ main .social .icons svg:hover {
 
 [dir="rtl"] .text-end {
   text-align: left !important;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 767px) {
+  .container {
+    width: 100%;
+  }
+
+  /* the name wraps, so the language and login buttons stay on screen */
+  nav .navbar-text {
+    font-size: 1.15rem !important;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal !important;
+  }
+
+  nav .navbar-brand {
+    margin-inline-end: 0;
+  }
+
+  nav .navbar-brand img {
+    width: 64px !important;
+  }
+
+  nav .nav-item {
+    margin-inline: 0.25rem !important;
+  }
+
+  nav .login-btn {
+    width: auto;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .hero img {
+    height: 220px !important;
+  }
+
+  .social.row,
+  .menu-cards > .row {
+    margin-inline: 0 !important;
+  }
+
+  .social .icons {
+    margin-inline: 0 !important;
+  }
+
+  .social {
+    justify-content: space-between;
+  }
+
+  #filters {
+    margin-inline: 1rem !important;
+    padding-inline: 0;
+  }
+
+  .contact-form {
+    padding: 2rem 1.5rem 1rem !important;
+  }
+}
+
+/* error icon on the left in Arabic, so it doesn't cover the text */
+[dir="rtl"] .form-control.is-invalid {
+  background-position: left calc(0.375em + 0.1875rem) center;
+  padding-right: 0.5rem;
+  padding-left: calc(1.5em + 0.75rem);
 }
