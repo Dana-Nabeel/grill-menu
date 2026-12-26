@@ -2,6 +2,8 @@
 
 An interactive restaurant menu in English and Arabic. Visitors can browse and search the menu, customize an item and build an order. Built with plain JavaScript, with the menu loaded from a REST API.
 
+**[Live demo](https://dana-nabeel.github.io/grill-menu/)**
+
 ![Menu page](docs/screenshots/home.jpg)
 
 ## Features
